@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background music (local mp3) -->
+    <audio id="bg-audio" src="happy_birthday.mp3" loop preload="auto"></audio>
+
+    <!-- Music autoplay blocker fallback (hidden until needed) -->
+    <div id="music-overlay" class="music-overlay hidden" style="display:none">
+        <div class="music-overlay-card">
+            <div class="music-overlay-title">Tap to start the song</div>
+            <div class="music-overlay-sub">Browsers block autoplay. One click and the music will play in the background.</div>
+            <button id="music-start-btn" class="btn-music-start">Start Music</button>
+        </div>
+    </div>
+
+    <!-- Background layers -->
+    <canvas id="galaxy-canvas"></canvas>
+    <div id="sunflower-layer" aria-hidden="true"></div>
+
+    <!-- Page 1 — Login -->
+    <section id="page-login" class="page active">
+        <div class="card hero">
+            <div class="crest">HB</div>
+            <div class="kicker">HE: chalel tula • ME: aavdel mala</div>
+            <h1 class="title">Login</h1>
+            <p class="sub">Hint: it’s our dialog.</p>
+
+            <form id="login-form" class="login-form" autocomplete="off">
+                <label class="field">
+                    <span class="field-label">Username</span>
+                    <input id="login-username" class="input" type="text" placeholder="Enter username" required />
+                </label>
+                <label class="field">
+                    <span class="field-label">Password</span>
+                    <input id="login-password" class="input" type="password" placeholder="Enter password" required />
+                </label>
+                <div class="actions">
+                    <button id="btn-login" class="btn primary" type="submit">Open</button>
+                </div>
+                <div id="login-error" class="form-error" aria-live="polite"></div>
+            </form>
+
+            <div class="hint">Move your cursor… watch the sunflowers bloom.</div>
+        </div>
+    </section>
+
+    <!-- Page 2 — Dish picker -->
+    <section id="page-dishes" class="page hidden">
+        <div class="card wide">
+            <div class="header center">
+                <div class="kicker">Choose one</div>
+                <h2 class="h2">Find your favorite dish</h2>
+            </div>
+
+            <div class="dish-grid">
+                <button class="dish" data-dish="panipuri" type="button">
+                    <div class="dish-title">Panipuri</div>
+                    <div class="dish-sub">Tap to open</div>
+                </button>
+                <button class="dish" data-dish="puranpoli" type="button">
+                    <div class="dish-title">Puranpoli</div>
+                    <div class="dish-sub">Tap to open</div>
+                </button>
+                <button class="dish" data-dish="mangolassi" type="button">
+                    <div class="dish-title">Mango lassi</div>
+                    <div class="dish-sub">Tap to open</div>
+                </button>
+            </div>
+
+            <div class="nav center">
+                <button data-nav="login" class="btn ghost">Back</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dish: Panipuri -->
+    <section id="page-panipuri" class="page hidden">
+        <div class="card hero">
+            <div class="kicker">Panipuri</div>
+            <h2 class="h2 big">BE HAPPY ALWAYS</h2>
+            <p class="sub">Always smiling. Always shining.</p>
+            <div class="nav center">
+                <button data-nav="dishes" class="btn ghost">Back</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dish: Puranpoli -->
+    <section id="page-puranpoli" class="page hidden">
+        <div class="card wide">
+            <div class="header center">
+                <div class="kicker">Puranpoli</div>
+                <h2 class="h2 mega">HAPPY BIRTHDAY</h2>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Puranpoli tabs">
+                <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="pp-tab-message" data-tab="message">Message</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="pp-tab-celebrate" data-tab="celebrate">Let’s celebrate</button>
+            </div>
+
+            <!-- Tab: Message -->
+            <div id="pp-tab-message" class="tab-panel active" role="tabpanel">
+                <div class="pp-message">
+                    <div class="pp-text">
+                        <p class="pp-para">
+                            Today is your day. I just want you to know how special you are and how much you mean to the people who love you.
+                            May your life always stay filled with happiness, health, peace, and success — and may every new year of your life
+                            bring something beautiful to your heart.
+                        </p>
+                        <p class="pp-para">
+                            <span class="pp-strong">What is your wish?</span> Tell your problems to Swami — and leave the rest to blessings.
+                        </p>
+                        <div class="actions">
+                            <button id="btn-play-song" class="btn primary" type="button">Play Song</button>
+                        </div>
+                        <p class="sub pp-sub">If autoplay is blocked, tap “Play Song”.</p>
+                    </div>
+
+                    <div class="pp-swami" aria-hidden="true">
+                        <div class="swami-frame">
+                            <svg class="swami-svg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Swami">
+                                <defs>
+                                    <linearGradient id="saffron" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#f5c86d"/>
+                                        <stop offset="1" stop-color="#c58a22"/>
+                                    </linearGradient>
+                                    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#3b2a1e" stop-opacity=".95"/>
+                                        <stop offset="1" stop-color="#1b1a17" stop-opacity=".95"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="18" y="18" width="164" height="204" rx="22" fill="rgba(255,255,255,.6)" stroke="rgba(27,26,23,.12)"/>
+                                <circle cx="100" cy="78" r="38" fill="url(#ink)"/>
+                                <circle cx="85" cy="72" r="6" fill="rgba(255,255,255,.25)"/>
+                                <circle cx="115" cy="72" r="6" fill="rgba(255,255,255,.25)"/>
+                                <path d="M86 92 C 100 106, 114 106, 128 92" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M50 210 C 60 150, 86 130, 100 130 C 114 130, 140 150, 150 210 Z" fill="url(#saffron)"/>
+                                <path d="M68 150 C 80 168, 120 168, 132 150" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5" stroke-linecap="round"/>
+                                <circle cx="100" cy="118" r="8" fill="#e2b34b"/>
+                            </svg>
+                        </div>
+                        <div class="swami-caption">Swami Blessings</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Celebrate -->
+            <div id="pp-tab-celebrate" class="tab-panel" role="tabpanel">
+                <div id="celebrate-area" class="celebrate-area">
+                    <p class="sub">Tap the cake to cut it.</p>
+
+                    <div class="cake-stage">
+                        <div id="cake" class="cake-photo" role="button" tabindex="0" aria-label="Birthday cake">
+                            <div id="cake-slices" class="cake-slices" aria-hidden="true"></div>
+                            <div class="candle-glow" aria-hidden="true"></div>
+                        </div>
+                    </div>
+
+                    <div class="celebrate-reveal">
+                        <div id="balloons" class="balloons" aria-hidden="true"></div>
+                        <div id="confetti" class="confetti" aria-hidden="true"></div>
+                        <div id="reveal-text" class="reveal-text" aria-live="polite">HAPPY BIRTHDAY PRATHAMESH(BACHUUU)🐣</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav center">
+                <button data-nav="dishes" class="btn ghost">Back</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dish: Mango lassi -->
+    <section id="page-mangolassi" class="page hidden">
+        <div class="card hero">
+            <div class="kicker">Mango lassi</div>
+            <h2 class="h2 big">Swami always bless you....SWAMI ALWAYS PROTECT YOUR SMILE</h2>
+            <p class="sub">
+                May your dreams come true, your days stay peaceful, and your year be full of wins.
+            </p>
+            <div class="nav center">
+                <button data-nav="dishes" class="btn ghost">Back</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="memory-flash" class="memory-flash hidden" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
